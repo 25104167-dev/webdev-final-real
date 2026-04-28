@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Palengke Credit System</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <link href="style.css" rel="stylesheet"> 
+</head>
+<body>
+
+<div id="app">
+  <!-- AUTH PAGES -->
+  <div id="page-login" class="page active">
+    <div class="auth-wrap">
+      <div class="auth-brand">
+        <div class="auth-brand-logo">Palengke<span>Credit</span></div>
+        <div class="auth-brand-tagline">QR-powered payment system & behavioral credit scoring for market vendors.</div>
+        <div class="auth-brand-stats">
+          <div class="auth-stat"><div class="auth-stat-num">₱2.4M</div><div class="auth-stat-label">Total Volume</div></div>
+          <div class="auth-stat"><div class="auth-stat-num">1,247</div><div class="auth-stat-label">Vendors</div></div>
+          <div class="auth-stat"><div class="auth-stat-num">98%</div><div class="auth-stat-label">Uptime</div></div>
+          <div class="auth-stat"><div class="auth-stat-num">4.9★</div><div class="auth-stat-label">Rating</div></div>
+        </div>
+      </div>
+      <div class="auth-form-wrap">
+        <div class="auth-form-inner">
+          <div class="auth-title">Welcome back 👋</div>
+          <div class="auth-sub">Sign in to your vendor account</div>
+          <div class="form-group"><label class="form-label">Email Address</label><input id="login-email" class="form-input" type="email" placeholder="you@palengke.ph"></div>
+          <div class="form-group"><label class="form-label">Password</label><input id="login-pw" class="form-input" type="password" placeholder="••••••••"></div>
+          <button class="btn btn-primary" onclick="doLogin()">Sign In</button>
+          <div class="auth-switch">No account? <a onclick="showPage('page-signup')">Create one</a> &nbsp;|&nbsp; <a onclick="showPayPage('demo')">Try as Customer</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="page-signup" class="page">
+    <div class="auth-wrap">
+      <div class="auth-brand">
+        <div class="auth-brand-logo">Palengke<span>Credit</span></div>
+        <div class="auth-brand-tagline">Join thousands of market vendors building credit through every transaction.</div>
+        <div class="auth-brand-stats">
+          <div class="auth-stat"><div class="auth-stat-num">30s</div><div class="auth-stat-label">Setup Time</div></div>
+          <div class="auth-stat"><div class="auth-stat-num">Free</div><div class="auth-stat-label">No Cost</div></div>
+          <div class="auth-stat"><div class="auth-stat-num">QR</div><div class="auth-stat-label">Payments</div></div>
+          <div class="auth-stat"><div class="auth-stat-num">AI</div><div class="auth-stat-label">Insights</div></div>
+        </div>
+      </div>
+      <div class="auth-form-wrap">
+        <div class="auth-form-inner">
+          <div class="auth-title">Create Account</div>
+          <div class="auth-sub">Start your credit journey today</div>
+          <div class="form-group"><label class="form-label">Full Name</label><input id="su-name" class="form-input" placeholder="Maria Santos"></div>
+          <div class="form-group"><label class="form-label">Email Address</label><input id="su-email" class="form-input" type="email" placeholder="maria@palengke.ph"></div>
+          <div class="form-group"><label class="form-label">Phone Number</label><input id="su-phone" class="form-input" placeholder="+63 912 345 6789"></div>
+          <div class="form-group"><label class="form-label">Password</label><input id="su-pw" class="form-input" type="password" placeholder="Min. 8 characters"></div>
+          <button class="btn btn-primary" onclick="doSignup()">Create Account</button>
+          <div class="auth-switch">Already have an account? <a onclick="showPage('page-login')">Sign in</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="page-setup" class="page">
+    <div class="setup-wrap">
+      <div class="setup-card">
+        <div class="card">
+          <div class="setup-step">
+            <div class="setup-step-num">2</div>
+            <div style="font-family:var(--font-head);font-size:1.6rem;font-weight:800;">Set Up Your Business</div>
+            <div style="color:var(--text2);margin-top:6px;">Tell us about your market stall</div>
+          </div>
+          <div class="form-group"><label class="form-label">Business Name</label><input id="biz-name" class="form-input" placeholder="Maria's Fish Stall"></div>
+          <div class="form-group">
+            <label class="form-label">Business Type</label>
+            <select id="biz-type" class="form-input">
+              <option>Fish Vendor</option><option>Vegetable Vendor</option><option>Meat Vendor</option>
+              <option>Rice & Grains</option><option>Fruit Vendor</option><option>Sari-sari Store</option><option>Food Stall</option>
+            </select>
+          </div>
+          <div class="form-group"><label class="form-label">Market Location</label><input id="biz-loc" class="form-input" placeholder="Libertad Market, Bacolod"></div>
+          <div class="form-group"><label class="form-label">Average Daily Sales (₱) <span style="color:var(--text3)">(optional)</span></label><input id="biz-sales" class="form-input" type="number" placeholder="500"></div>
+          <button class="btn btn-primary" onclick="doSetup()">Continue to Dashboard →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAYMENT PAGE -->
+  <div id="page-pay" class="page">
+    <div class="pay-hero">
+      <div class="pay-card card">
+        <div class="pay-vendor">
+          <div class="pay-vendor-avatar" id="pay-avatar">?</div>
+          <div class="pay-vendor-name" id="pay-vname">Loading...</div>
+          <div class="pay-vendor-biz" id="pay-vbiz"></div>
+          <div style="margin-top:10px"><span class="badge badge-green">✓ Verified Vendor</span></div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Payment Amount</label>
+          <div class="amount-input-wrap">
+            <span class="amount-prefix">₱</span>
+            <input id="pay-amount" class="amount-input" type="number" placeholder="0.00" min="1">
+          </div>
+        </div>
+        <button class="btn btn-primary" style="font-size:1rem;padding:16px;" onclick="submitPayment()">💳 Pay Now</button>
+        <div style="text-align:center;margin-top:12px;color:var(--text3);font-size:0.8rem;">🔒 Simulated secure payment · No real money transferred</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN DASHBOARD -->
+  <div id="page-dashboard" class="page">
+    <div class="app-shell">
+      <!-- TOPBAR -->
+      <div class="topbar">
+        <div style="display:flex;align-items:center;gap:12px">
+          <button class="mobile-menu-btn" onclick="toggleSidebar()">☰</button>
+          <div class="topbar-logo">Palengke<span>Credit</span></div>
+        </div>
+        <div class="topbar-right">
+          <label class="dark-toggle" onclick="toggleDark()">
+            <span>🌙</span>
+            <div class="toggle-track" id="dark-track"><div class="toggle-thumb"></div></div>
+          </label>
+          <div class="topbar-notif" onclick="toggleNotif()">
+            🔔
+            <div class="notif-badge show" id="notif-badge"></div>
+          </div>
+          <div class="topbar-avatar" id="nav-avatar">M</div>
+          <!-- Notification Panel -->
+          <div class="notif-panel" id="notif-panel">
+            <div class="notif-header">
+              <div class="notif-header-title">Notifications</div>
+              <button class="btn btn-sm btn-secondary" onclick="clearNotifs()">Clear all</button>
+            </div>
+            <div class="notif-list" id="notif-list"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- SIDEBAR -->
+      <div class="sidebar" id="sidebar">
+        <div class="nav-section-label">Main</div>
+        <div class="nav-item active" onclick="navTo('overview')"><span class="nav-icon">📊</span> Overview</div>
+        <div class="nav-item" onclick="navTo('transactions')"><span class="nav-icon">💳</span> Transactions <span class="nav-badge" id="badge-tx"></span></div>
+        <div class="nav-item" onclick="navTo('credit')"><span class="nav-icon">🧠</span> Credit Score</div>
+        <div class="nav-item" onclick="navTo('insights')"><span class="nav-icon">✨</span> AI Insights</div>
+        <div class="nav-section-label" style="margin-top:8px;">Tools</div>
+        <div class="nav-item" onclick="navTo('qr')"><span class="nav-icon">🔳</span> My QR Code</div>
+        <div class="nav-item" onclick="navTo('reports')"><span class="nav-icon">📄</span> Reports</div>
+        <div class="nav-item" onclick="navTo('leaderboard')"><span class="nav-icon">🏆</span> Leaderboard</div>
+        <div style="padding: 20px; margin-top: auto; border-top: 1px solid var(--border);">
+          <div style="font-size:0.78rem;color:var(--text3);margin-bottom:8px;">Logged in as</div>
+          <div style="font-size:0.88rem;font-weight:600;" id="sidebar-name">—</div>
+          <button class="btn btn-secondary btn-sm w-full mt-8" onclick="doLogout()">Sign Out</button>
+        </div>
+      </div>
+      <div class="sidebar-overlay" id="sidebar-overlay" onclick="toggleSidebar()"></div>
+
+      <!-- MAIN CONTENT AREA -->
+      <div class="main-content">
+
+        <!-- OVERVIEW -->
+        <div id="section-overview" class="section active">
+          <div class="page-header">
+            <div class="page-title">Good morning 👋 <span id="dash-name">—</span></div>
+            <div class="page-sub" id="dash-biz">—</div>
+          </div>
+          <div id="loan-banner" class="loan-banner" style="display:none">
+            <div class="loan-banner-icon">🎉</div>
+            <div class="loan-banner-text">
+              <div class="loan-banner-title">You're eligible for a loan!</div>
+              <div class="loan-banner-sub">Estimated loan amount: <strong id="loan-amount">—</strong> based on your daily revenue</div>
+            </div>
+            <button class="btn btn-primary btn-sm">Apply Now</button>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-card green">
+              <div class="stat-icon">💰</div>
+              <div class="stat-label">Revenue (30 days)</div>
+              <div class="stat-value green" id="s-revenue">₱0</div>
+              <div class="stat-change" id="s-rev-change">—</div>
+            </div>
+            <div class="stat-card blue">
+              <div class="stat-icon">📋</div>
+              <div class="stat-label">Transactions</div>
+              <div class="stat-value blue" id="s-txcount">0</div>
+              <div class="stat-change" id="s-tx-change">—</div>
+            </div>
+            <div class="stat-card purple">
+              <div class="stat-icon">📅</div>
+              <div class="stat-label">Active Days</div>
+              <div class="stat-value purple" id="s-activedays">0</div>
+              <div class="stat-change">of last 30 days</div>
+            </div>
+            <div class="stat-card gold">
+              <div class="stat-icon">⭐</div>
+              <div class="stat-label">Avg Daily Revenue</div>
+              <div class="stat-value gold" id="s-avgdaily">₱0</div>
+              <div class="stat-change">per active day</div>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="card">
+              <div class="card-title">Daily Revenue (30 days)</div>
+              <div class="chart-wrap"><canvas id="revenue-chart"></canvas></div>
+            </div>
+            <div class="card">
+              <div class="card-title">Today's Insight</div>
+              <div id="today-insight" class="insight-list" style="margin-top:8px;"></div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="flex-between mb-16">
+              <div class="card-title" style="margin:0">Recent Transactions</div>
+              <button class="btn btn-secondary btn-sm" onclick="navTo('transactions')">View All</button>
+            </div>
+            <div class="table-wrap"><table id="recent-tx-table"><thead><tr><th>#</th><th>Amount</th><th>Date & Time</th></tr></thead><tbody id="recent-tx-body"></tbody></table></div>
+          </div>
+        </div>
+
+        <!-- TRANSACTIONS -->
+        <div id="section-transactions" class="section">
+          <div class="page-header">
+            <div class="page-title">Transactions</div>
+            <div class="page-sub">All incoming payments from your QR code</div>
+          </div>
+          <div class="filter-row">
+            <input id="filter-from" class="form-input" type="date" style="flex:none;width:auto">
+            <input id="filter-to" class="form-input" type="date" style="flex:none;width:auto">
+            <button class="btn btn-secondary btn-sm" onclick="filterTx()">Filter</button>
+            <button class="btn btn-secondary btn-sm" onclick="clearFilter()">Clear</button>
+            <button class="btn btn-primary btn-sm" onclick="exportCSV()" style="margin-left:auto">⬇ Export CSV</button>
+          </div>
+          <div class="card">
+            <div class="table-wrap">
+              <table><thead><tr><th>#</th><th>Amount</th><th>Date</th><th>Time</th></tr></thead><tbody id="all-tx-body"></tbody></table>
+            </div>
+          </div>
+        </div>
+
+        <!-- CREDIT SCORE -->
+        <div id="section-credit" class="section">
+          <div class="page-header">
+            <div class="page-title">Credit Score</div>
+            <div class="page-sub">Behavioral scoring based on your transaction history</div>
+          </div>
+          <div class="grid-2">
+            <div class="card" style="display:flex;flex-direction:column;align-items:center;justify-content:center">
+              <div class="card-title" style="text-align:center">Overall Score</div>
+              <div class="score-display">
+                <div class="score-ring">
+                  <svg class="score-svg" viewBox="0 0 160 160" width="160" height="160">
+                    <circle class="score-track" cx="80" cy="80" r="64"/>
+                    <circle class="score-fill" id="score-circle" cx="80" cy="80" r="64" stroke-dasharray="402" stroke-dashoffset="402" stroke="var(--accent)"/>
+                  </svg>
+                  <div class="score-center">
+                    <div class="score-num" id="score-num">—</div>
+                    <div class="score-label">/ 100</div>
+                  </div>
+                </div>
+                <div class="score-tier" id="score-tier"></div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-title">Score Breakdown</div>
+              <div class="score-bars" id="score-bars"></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-title">What Your Score Means</div>
+            <div id="score-desc" style="color:var(--text2);font-size:0.9rem;line-height:1.7;margin-top:8px;"></div>
+          </div>
+        </div>
+
+        <!-- AI INSIGHTS -->
+        <div id="section-insights" class="section">
+          <div class="page-header">
+            <div class="page-title">AI Insights ✨</div>
+            <div class="page-sub">Smart analysis powered by behavioral data</div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title">Sales Prediction — Next 7 Days</div>
+              <div class="predict-wrap"><canvas id="predict-chart"></canvas></div>
+            </div>
+            <div class="card">
+              <div class="card-title">AI-Generated Insights</div>
+              <div id="ai-insights-list" class="insight-list" style="margin-top:8px;"></div>
+              <button class="btn btn-secondary btn-sm w-full" style="margin-top:16px" onclick="regenInsights()">🔄 Regenerate Insights</button>
+            </div>
+          </div>
+          <div class="card" id="ai-loading-card" style="display:none">
+            <div class="flex-center" style="gap:12px;padding:24px;color:var(--text2)">
+              <div class="spinner"></div> Generating AI insights…
+            </div>
+          </div>
+        </div>
+
+        <!-- QR CODE -->
+        <div id="section-qr" class="section">
+          <div class="page-header">
+            <div class="page-title">My QR Code</div>
+            <div class="page-sub">Share or print your QR so customers can pay you instantly</div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title">Your QR Code</div>
+              <div class="qr-wrap">
+                <div id="qr-canvas"></div>
+                <div class="qr-url" id="qr-url-text">—</div>
+                <div class="qr-actions">
+                  <button class="btn btn-primary btn-sm" onclick="downloadQR()">⬇ Download</button>
+                  <button class="btn btn-secondary btn-sm" onclick="printQR()">🖨 Print</button>
+                  <button class="btn btn-secondary btn-sm" onclick="copyPayLink()">🔗 Copy Link</button>
+                </div>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-title">Payment Stats</div>
+              <div style="display:flex;flex-direction:column;gap:12px;margin-top:8px">
+                <div style="display:flex;justify-content:space-between;padding:14px;background:var(--bg3);border-radius:10px">
+                  <span style="color:var(--text2)">Total Scans</span>
+                  <span style="font-weight:700;color:var(--accent)" id="qr-scans">—</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;padding:14px;background:var(--bg3);border-radius:10px">
+                  <span style="color:var(--text2)">Total Collected</span>
+                  <span style="font-weight:700;color:var(--accent)" id="qr-total">—</span>
+                </div>
+                <div style="display:flex;justify-content:space-between;padding:14px;background:var(--bg3);border-radius:10px">
+                  <span style="color:var(--text2)">Vendor ID</span>
+                  <span style="font-family:var(--font-mono);font-size:0.82rem;color:var(--text3)" id="qr-vid">—</span>
+                </div>
+              </div>
+              <div class="divider"></div>
+              <div style="font-size:0.82rem;color:var(--text3);line-height:1.6">
+                💡 Tip: Print and laminate your QR code and place it visibly at your stall for maximum scans.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- REPORTS -->
+        <div id="section-reports" class="section">
+          <div class="page-header">
+            <div class="page-title">Reports</div>
+            <div class="page-sub">Export and review your business data</div>
+          </div>
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-title">Export Transactions</div>
+              <div style="color:var(--text2);font-size:0.9rem;margin-bottom:20px;line-height:1.6">Download a CSV file of all your transactions for accounting or record-keeping.</div>
+              <div class="form-group"><label class="form-label">From Date</label><input id="rpt-from" class="form-input" type="date"></div>
+              <div class="form-group"><label class="form-label">To Date</label><input id="rpt-to" class="form-input" type="date"></div>
+              <button class="btn btn-primary" onclick="exportCSVRange()">⬇ Export CSV</button>
+            </div>
+            <div class="card">
+              <div class="card-title">Business Summary</div>
+              <div id="biz-summary" style="display:flex;flex-direction:column;gap:10px;margin-top:8px"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- LEADERBOARD -->
+        <div id="section-leaderboard" class="section">
+          <div class="page-header">
+            <div class="page-title">🏆 Leaderboard</div>
+            <div class="page-sub">Top performing vendors in the Palengke Credit network</div>
+          </div>
+          <div class="card">
+            <div class="card-title">Top Vendors by Credit Score</div>
+            <div id="leaderboard-list" style="margin-top:12px"></div>
+          </div>
+        </div>
+
+      </div><!-- /main-content -->
+    </div><!-- /app-shell -->
+  </div><!-- /page-dashboard -->
+</div><!-- /app -->
+
+<div class="toast-container" id="toast-container"></div>
+
+<script src="javascript.js"></script>
+</body>
+</html>
